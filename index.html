@@ -2,302 +2,443 @@
 <html lang="pt-BR">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="logo-ecotech.svg" />
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050d0a" />
+    <meta name="description" content="Descarte consciente de lixo eletrônico e pontos de coleta em Tangará da Serra - MT" />
     <title>EcoTech TGA — Lixo Eletrônico</title>
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="tema.js"></script>
+    <link rel="icon" type="image/svg+xml" href="logo-ecotech.svg" />
     <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" />
+    <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <header class="app-header">
+    <svg class="sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><!-- Ícones Lucide (ISC) -->
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-up-down" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4" /><path d="M17 20V4" /><path d="m3 8 4-4 4 4" /><path d="M7 4v16" /></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m4.9 4.9 14.2 14.2" /></symbol>
+<symbol id="i-battery-full" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2" ry="2" /><line x1="22" x2="22" y1="11" y2="13" /><line x1="6" x2="6" y1="11" y2="13" /><line x1="10" x2="10" y1="11" y2="13" /><line x1="14" x2="14" y1="11" y2="13" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /><path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M19.938 10.5a4 4 0 0 1 .585.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M19.967 17.484A4 4 0 0 1 18 18" /></symbol>
+<symbol id="i-cable" viewBox="0 0 24 24"><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1" /><path d="M19 15V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V9" /><path d="M21 21v-2h-4" /><path d="M3 5h4V3" /><path d="M7 5a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1V3" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /><rect width="6" height="6" x="9" y="9" rx="1" /><path d="M15 2v2" /><path d="M15 20v2" /><path d="M2 15h2" /><path d="M2 9h2" /><path d="M20 15h2" /><path d="M20 9h2" /><path d="M9 2v2" /><path d="M9 20v2" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+<symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /><path d="M13 6h8" /><path d="M13 12h8" /><path d="M13 18h8" /></symbol>
+<symbol id="i-locate-fixed" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12" /><line x1="19" x2="22" y1="12" y2="12" /><line x1="12" x2="12" y1="2" y2="5" /><line x1="12" x2="12" y1="19" y2="22" /><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+<symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11" /></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /><path d="m7.5 4.27 9 5.15" /></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /><rect x="6" y="14" width="12" height="8" rx="1" /></symbol>
+<symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" /><path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" /></symbol>
+<symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" /><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" /><path d="m14 16-3 3 3 3" /><path d="M8.293 13.596 7.196 9.5 3.1 10.598" /><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" /><path d="m13.378 9.633 4.096 1.098 1.097-4.096" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+<symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /><line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-trending-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /><path d="M5 12.859a10 10 0 0 1 5.17-2.69" /><path d="M19 12.859a10 10 0 0 0-2.007-1.523" /><path d="M2 8.82a15 15 0 0 1 4.177-2.643" /><path d="M22 8.82a15 15 0 0 0-11.288-3.764" /><path d="m2 2 20 20" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></symbol>
+<symbol id="i-hard-drive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><line x1="6" x2="6.01" y1="16" y2="16" /><line x1="10" x2="10.01" y1="16" y2="16" /></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" /><polyline points="17 2 12 7 7 2" /></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></symbol>
+<symbol id="i-battery-warning" viewBox="0 0 24 24"><path d="M10 17h.01" /><path d="M10 7v6" /><path d="M14 7h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2" /><path d="M22 11v2" /><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+</svg>
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <!-- ===== ENTRADA: CORTINA DE VIDRO ===== -->
+    <div id="splash" class="splash" aria-hidden="true">
+        <div class="splash-panes">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="splash-logo">
+            <img src="logo-ecotech.svg" alt="" />
+            <strong>EcoTech</strong>
+            <small>Tangará da Serra, MT</small>
+        </div>
+    </div>
+
+    <header class="app-header glass">
         <div class="brand-box">
             <img src="logo-ecotech.svg" alt="Símbolo EcoTech" class="brand-logo" />
-            <div class="header-info">
-                <span class="badge">Tangará da Serra • MT</span>
+            <div>
+                <span class="badge">Tangará da Serra, MT</span>
                 <h1>EcoTech</h1>
             </div>
         </div>
         <div class="header-actions">
-            <a href="painel.html" class="btn-panel" title="Painel de Monitoramento">📊 Painel</a>
-            <button id="btnInstall" class="btn-install hidden">Instalar App</button>
+            <button class="btn btn-ghost btn-icon btn-sm" data-tema-btn title="Trocar tema" aria-label="Trocar tema">
+                <svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg>
+            </button>
+            <button id="btnInstall" class="btn btn-primary btn-sm hidden">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Instalar
+            </button>
+            <a href="painel.html" class="btn btn-ghost btn-sm" title="Painel de Monitoramento">
+                <svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg>Painel
+            </a>
         </div>
     </header>
 
     <main id="app-content">
-        <!-- ABA 1: INÍCIO / GUIA -->
-        <section id="tab-guia" class="tab-view active">
-            <div class="hero-card">
-                <h2>Descarte consciente de lixo eletrônico</h2>
-                <p>Celulares antigos, cabos, pilhas e placas contêm metais pesados que contaminam o solo e a água de
-                    Tangará da Serra se jogados no lixo comum.</p>
+        <!-- ===== ABA 1: GUIA ===== -->
+        <section id="tab-guia" class="tab-view active" aria-labelledby="t-guia">
+            <div class="checker glass" data-reveal>
+                <h2 id="t-guia" class="checker-titulo">O que você quer descartar?</h2>
+                <p class="checker-sub">Toque num item ou digite o nome. A resposta mostra se pode levar e para onde.</p>
+
+                <label for="busca-item" class="sr-only">Procurar item</label>
+                <div class="checker-busca">
+                    <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                    <input id="busca-item" type="search" class="input" placeholder="Ex.: carregador, pilha, notebook" autocomplete="off" enterkeyhint="search" />
+                </div>
+
+                <div id="itens-chips" class="itens-chips" role="group" aria-label="Itens comuns"></div>
+                <div id="veredito" class="veredito" aria-live="polite" hidden></div>
             </div>
 
-            <h3>O que descartar nos pontos?</h3>
-            <div class="grid-cards">
-                <div class="info-card ok">
-                    <span class="tag">PODE</span>
-                    <h4>Cabos e Carregadores</h4>
-                    <p>Fios USB, fontes de notebook, extensões e adaptadores.</p>
-                </div>
-                <div class="info-card ok">
-                    <span class="tag">PODE</span>
-                    <h4>Celulares e Tablets</h4>
-                    <p>Aparelhos quebrados, baterias estufadas e telas.</p>
-                </div>
-                <div class="info-card ok">
-                    <span class="tag">PODE</span>
-                    <h4>Informática e Placas</h4>
-                    <p>Teclados, mouses, roteadores, HDs, memórias e fontes.</p>
-                </div>
-                <div class="info-card no">
-                    <span class="tag">NÃO PODE</span>
-                    <h4>Lixo Comum / Lâmpadas</h4>
-                    <p>Lâmpadas fluorescentes quebradas, lixo orgânico ou hospitalar.</p>
-                </div>
+            <div class="comunidade" data-reveal>
+                <p>A comunidade já registrou <strong id="hero-registros" class="skeleton">000</strong> descartes, somando
+                    <strong id="hero-pecas" class="skeleton">000</strong> peças levadas aos pontos.</p>
+                <button class="btn btn-ghost btn-sm" data-ir="tab-registro">
+                    <svg class="icon" aria-hidden="true"><use href="#i-recycle"></use></svg>Registrar o meu
+                </button>
             </div>
 
-            <div class="impact-box">
-                <h4>Por que reciclar?</h4>
-                <ul>
-                    <li><strong>1 pilha comum</strong> pode contaminar até 20 mil litros de água.</li>
-                    <li>Placas eletrônicas possuem ouro, cobre e alumínio reaproveitáveis.</li>
-                    <li>Evita o descarte irregular em terrenos baldios e córregos da cidade.</li>
+            <figure class="fato" data-reveal>
+                <blockquote>Uma pilha jogada no lixo comum pode contaminar até 20 mil litros de água.</blockquote>
+                <figcaption>Chumbo, mercúrio e cádmio de pilhas e placas chegam ao solo e aos córregos da cidade. No ponto
+                    de coleta, o cobre, o ouro e o alumínio dessas peças voltam a ser usados.</figcaption>
+            </figure>
+
+            <div class="preparo glass" data-reveal>
+                <h3>Antes de levar celular ou notebook</h3>
+                <p class="preparo-sub">Seus dados vão junto com o aparelho. Marque cada passo quando terminar.</p>
+                <ol id="checklist" class="checklist">
+                    <li>
+                        <label>
+                            <input type="checkbox" />
+                            <span class="passo-num" aria-hidden="true">1</span>
+                            <span class="passo-texto"><strong>Faça backup</strong>Fotos, contatos e conversas no Google Drive, iCloud ou computador.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" />
+                            <span class="passo-num" aria-hidden="true">2</span>
+                            <span class="passo-texto"><strong>Saia das contas Google e iCloud</strong>Sem isso o aparelho fica travado para quem for reaproveitar as peças.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" />
+                            <span class="passo-num" aria-hidden="true">3</span>
+                            <span class="passo-texto"><strong>Tire o chip e o cartão de memória</strong>Eles guardam seu número e seus arquivos.</span>
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" />
+                            <span class="passo-num" aria-hidden="true">4</span>
+                            <span class="passo-texto"><strong>Restaure o padrão de fábrica</strong>No celular fica em Configurações, Sistema, Redefinir. No notebook, formate o disco.</span>
+                        </label>
+                    </li>
+                </ol>
+                <p id="checklist-status" class="checklist-status" aria-live="polite">Nenhum passo feito ainda.</p>
+            </div>
+
+            <div class="fontes" data-reveal>
+                <h3>Para saber mais</h3>
+                <ul class="fontes-lista glass">
+                    <li>
+                        <a href="https://ewastemonitor.info/" target="_blank" rel="noopener noreferrer">
+                            <span><strong>Global E-waste Monitor, ONU</strong><small>O Brasil gera cerca de 2,4 milhões de toneladas de lixo eletrônico por ano e recicla menos de 3%.</small></span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://abree.org.br/" target="_blank" rel="noopener noreferrer">
+                            <span><strong>ABREE</strong><small>Como funciona a logística reversa de eletroeletrônicos no país.</small></span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://tangaradaserra.mt.gov.br/" target="_blank" rel="noopener noreferrer">
+                            <span><strong>Prefeitura de Tangará da Serra</strong><small>Coleta seletiva, ecopontos e campanhas ambientais da cidade.</small></span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://greeneletron.org.br/blog/" target="_blank" rel="noopener noreferrer">
+                            <span><strong>Green Eletron</strong><small>Por que o celular velho esquecido na gaveta também é um problema.</small></span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg>
+                        </a>
+                    </li>
                 </ul>
             </div>
-
-            <h3>Informativos e Portais Oficiais</h3>
-            <div class="news-list">
-                <article class="news-card">
-                    <div class="news-meta">
-                        <span class="tag">PANORAMA MUNDIAL • ONU</span>
-                        <small>Global E-waste Monitor</small>
-                    </div>
-                    <h4>Brasil é o 5º maior gerador de lixo eletrônico do mundo</h4>
-                    <p>Levantamento da ONU aponta que o país gera mais de 2,4 milhões de toneladas de resíduos
-                        eletrônicos
-                        por ano, mas menos de 3% recebe reciclagem formal adequada.</p>
-                    <a href="https://ewastemonitor.info/" target="_blank" rel="noopener noreferrer"
-                        class="news-link">Acessar dados da ONU (E-waste Monitor) →</a>
-                </article>
-
-                <article class="news-card">
-                    <div class="news-meta">
-                        <span class="tag">LOGÍSTICA REVERSA • BRASIL</span>
-                        <small>ABREE</small>
-                    </div>
-                    <h4>Como funciona a destinação correta de eletroeletrônicos no país</h4>
-                    <p>A Associação Brasileira de Reciclagem de Eletroeletrônicos coordena o transporte e a triagem
-                        ambientalmente correta de aparelhos domésticos e componentes.</p>
-                    <a href="https://abree.org.br/" target="_blank" rel="noopener noreferrer" class="news-link">Conhecer
-                        o
-                        portal da ABREE →</a>
-                </article>
-
-                <article class="news-card">
-                    <div class="news-meta">
-                        <span class="tag">LOCAL • TANGARÁ DA SERRA</span>
-                        <small>Gestão Ambiental</small>
-                    </div>
-                    <h4>Coleta seletiva e campanhas ambientais em Tangará da Serra</h4>
-                    <p>Acompanhe as ações de educação ambiental, ecopontos e parcerias de reciclagem desenvolvidas no
-                        município em apoio à destinação sustentável.</p>
-                    <a href="https://tangaradaserra.mt.gov.br/" target="_blank" rel="noopener noreferrer"
-                        class="news-link">Acessar portal de Tangará da Serra →</a>
-                </article>
-
-                <article class="news-card">
-                    <div class="news-meta">
-                        <span class="tag">GUIA E NOTÍCIAS • RECICLAGEM</span>
-                        <small>Green Eletron</small>
-                    </div>
-                    <h4>O impacto do "lixo eletrônico de gaveta" e das baterias</h4>
-                    <p>Guardar celulares antigos com baterias estufadas oferece risco de vazamento químico e impede a
-                        recuperação de cobre, ouro e alumínio das placas.</p>
-                    <a href="https://greeneletron.org.br/blog/" target="_blank" rel="noopener noreferrer"
-                        class="news-link">Ler artigos sobre reciclagem →</a>
-                </article>
-            </div>
         </section>
 
-        <!-- ABA 2: PONTOS DE COLETA EM TANGARÁ -->
-        <section id="tab-pontos" class="tab-view">
-            <h2>Pontos de Coleta — Tangará da Serra</h2>
-            <p class="subtitle">Locais para entrega voluntária de resíduos eletroeletrônicos na cidade:</p>
-
-            <div class="point-card featured">
-                <div class="point-header">
-                    <span class="featured-badge">⭐ Recomendado • Ponto Principal</span>
-                    <h3>COOPERTAN — Cooperativa de Reciclagem</h3>
-                </div>
-                <p>Ponto principal parceiro para recebimento, triagem e destinação ambientalmente correta de lixo
-                    eletrônico, cabos, placas, computadores e periféricos em Tangará da Serra.</p>
-                <a href="https://maps.app.goo.gl/ckA5drokcVVUzpir9" target="_blank" rel="noopener noreferrer"
-                    class="btn-map btn-featured">Traçar Rota no Google Maps</a>
+        <!-- ===== ABA 2: PONTOS + MAPA ===== -->
+        <section id="tab-pontos" class="tab-view" aria-labelledby="t-pontos">
+            <div class="page-head" data-reveal>
+                <h2 id="t-pontos">Pontos de coleta</h2>
+                <p class="subtitle">Escolha o que vai levar para ver só os lugares que aceitam.</p>
             </div>
 
-            <div class="point-card">
-                <div class="point-header">
-                    <span class="point-type">Ponto Oficial / Público</span>
-                    <h3>SAMAE / Ecopontos Municipais</h3>
-                </div>
-                <p>Recebimento de pequenos volumes de eletroeletrônicos e resíduos domésticos nos setores da cidade
-                    (limite de 1m³ por CPF/dia).</p>
-                <a href="https://www.google.com/maps/search/SAMAE+Tangara+da+Serra+MT" target="_blank"
-                    rel="noopener noreferrer" class="btn-map">Abrir no Google Maps</a>
-            </div>
+            <div id="filtro-pontos" class="filtro-pontos" role="group" aria-label="Filtrar pontos pelo item" data-reveal></div>
 
-            <div class="point-card">
-                <div class="point-header">
-                    <span class="point-type">Ponto Educacional / Parceiro</span>
-                    <h3>IFMT / UNEMAT / Escolas Parceiras</h3>
+            <div class="map-card glass" data-reveal>
+                <div id="mapa" class="mapa" role="region" aria-label="Mapa dos pontos de coleta">
+                    <div class="mapa-carregando">
+                        <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+                        <span>Carregando mapa…</span>
+                    </div>
                 </div>
-                <p>Pontos de entrega voluntária vinculados às campanhas de educação ambiental e coleta seletiva na rede
-                    de ensino local.</p>
-                <a href="https://www.google.com/maps/search/IFMT+Tangara+da+Serra+MT" target="_blank"
-                    rel="noopener noreferrer" class="btn-map">Abrir no Google Maps</a>
+                <button id="btn-perto" class="btn-perto" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-locate-fixed"></use></svg>Perto de mim
+                </button>
             </div>
+            <p id="perto-info" class="perto-info" aria-live="polite"></p>
 
-            <div class="point-card">
-                <div class="point-header">
-                    <span class="point-type">Ponto Projeto EcoTech</span>
-                    <h3>Caixa Coletora — Polo / Parceiro Local</h3>
-                </div>
-                <p>Ponto temporário de arrecadação de cabos, pilhas, carregadores e pequenos periféricos para destinação
-                    ambientalmente correta.</p>
-                <a href="https://www.google.com/maps/search/Centro+Tangara+da+Serra+MT" target="_blank"
-                    rel="noopener noreferrer" class="btn-map">Ver Localização</a>
-            </div>
+            <p id="pontos-resumo" class="pontos-resumo" aria-live="polite"></p>
+            <ol id="lista-pontos" class="lista-pontos glass" data-reveal></ol>
         </section>
 
-        <!-- ABA 3: QUIZ EDUCATIVO -->
-        <section id="tab-quiz" class="tab-view">
-            <h2>Quiz EcoTech</h2>
-            <p class="subtitle">Teste seus conhecimentos sobre lixo eletrônico (5 perguntas rápidas):</p>
+        <!-- ===== ABA 3: QUIZ ===== -->
+        <section id="tab-quiz" class="tab-view" aria-labelledby="t-quiz">
+            <div class="page-head" data-reveal>
+                <h2 id="t-quiz">Quiz EcoTech</h2>
+                <p id="quiz-sub" class="subtitle">Perguntas rápidas sobre lixo eletrônico. Leva uns 2 minutos.</p>
+            </div>
 
-            <div id="quiz-container" class="card-box">
-                <div id="quiz-progress">Pergunta 1 de 5</div>
-                <h3 id="quiz-question">Carregando...</h3>
+            <div id="quiz-container" class="quiz glass" data-reveal>
+                <div class="quiz-top">
+                    <span id="quiz-progress">Pergunta 1</span>
+                    <span id="quiz-acertos">0 acertos</span>
+                </div>
+                <ol id="quiz-trilha" class="quiz-trilha" aria-hidden="true"></ol>
+                <h3 id="quiz-question">Carregando…</h3>
                 <div id="quiz-options" class="options-list"></div>
-                <div id="quiz-feedback" class="feedback hidden"></div>
-                <button id="btn-next-question" class="btn-primary hidden">Próxima Pergunta</button>
+                <div id="quiz-feedback" class="feedback hidden" role="status"></div>
+                <button id="btn-next-question" class="btn btn-primary btn-block btn-lg hidden">
+                    <span>Próxima pergunta</span>
+                </button>
             </div>
 
-            <div id="quiz-result" class="card-box hidden">
-                <h3>Resultado Final</h3>
-                <p id="quiz-score-text"></p>
-                <button id="btn-restart-quiz" class="btn-primary">Refazer Quiz</button>
+            <div id="quiz-result" class="quiz quiz-resultado glass hidden">
+                <div class="score-ring">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="ring-bg" cx="60" cy="60" r="52" />
+                        <circle id="score-ring" class="ring-fg" cx="60" cy="60" r="52" />
+                    </svg>
+                    <div class="score-num"><strong id="score-num">0</strong><small id="score-de">de 5</small></div>
+                </div>
+                <h3 id="quiz-score-title">Resultado</h3>
+                <p id="quiz-score-text" class="subtitle"></p>
+
+                <div class="arte-box">
+                    <h4>Sua arte para compartilhar</h4>
+                    <p class="arte-sub">Pronta para o status do WhatsApp ou os stories.</p>
+                    <div class="arte-preview">
+                        <img id="arte-img" alt="Prévia da arte com o seu resultado no quiz" width="1080" height="1920" />
+                    </div>
+                    <label for="arte-nome" class="field-label">Seu nome na arte (opcional)</label>
+                    <input id="arte-nome" class="input" maxlength="24" placeholder="Ex.: Ana" autocomplete="given-name" />
+                    <div class="result-actions">
+                        <button id="btn-share-quiz" class="btn btn-primary">
+                            <svg class="icon" aria-hidden="true"><use href="#i-share-2"></use></svg>Compartilhar arte
+                        </button>
+                        <button id="btn-baixar-arte" class="btn btn-ghost">
+                            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Baixar imagem
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-revisao" class="quiz-revisao hidden">
+                    <h4>Vale revisar</h4>
+                    <ul id="quiz-revisao-lista"></ul>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-restart-quiz" class="btn btn-ghost">
+                        <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"></use></svg>Jogar de novo
+                    </button>
+                    <button class="btn btn-ghost" data-ir="tab-pontos">
+                        <svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Ver pontos
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- ABA 4: REGISTRO DE DESCARTE -->
-        <section id="tab-registro" class="tab-view">
-            <h2>Registrar Descarte</h2>
-            <p class="subtitle">Vai levar algum item ao ponto de coleta em Tangará da Serra? Registre aqui para
-                contabilizarmos o impacto do projeto:</p>
+        <!-- ===== ABA 4: REGISTRO ===== -->
+        <section id="tab-registro" class="tab-view" aria-labelledby="t-registro">
+            <div class="page-head" data-reveal>
+                <h2 id="t-registro">Registrar descarte</h2>
+                <p class="subtitle">Vai levar algum item a um ponto de coleta? Registre aqui para contabilizarmos o impacto do projeto.</p>
+            </div>
 
-            <form id="discard-form" class="card-box">
-                <label>Bairro em Tangará da Serra:</label>
-                <input type="text" id="bairro" placeholder="Ex: Centro, Vila Alta, Jardim Europa..." required />
-
-                <label>O que você vai descartar?</label>
-                <div class="checkbox-group">
-                    <label><input type="checkbox" name="item" value="Cabos/Carregadores" /> Cabos e Carregadores</label>
-                    <label><input type="checkbox" name="item" value="Pilhas/Baterias" /> Pilhas e Baterias</label>
-                    <label><input type="checkbox" name="item" value="Celular/Tablet" /> Celular ou Tablet</label>
-                    <label><input type="checkbox" name="item" value="Periféricos/Placas" /> Mouse, Teclado ou
-                        Placas</label>
+            <form id="discard-form" class="card-box glass" data-reveal novalidate>
+                <!-- Honeypot anti-spam: invisível para pessoas -->
+                <div class="hp-field" aria-hidden="true">
+                    <label for="site_confirm">Não preencha</label>
+                    <input type="text" id="site_confirm" name="site_confirm" tabindex="-1" autocomplete="off" />
                 </div>
 
-                <label>Quantidade aproximada de peças:</label>
-                <input type="number" id="qtd" min="1" max="100" value="1" required />
+                <label for="bairro" class="field-label">Bairro em Tangará da Serra</label>
+                <input type="text" id="bairro" class="input" maxlength="80" list="bairros-sugestoes" placeholder="Ex.: Centro, Vila Alta, Jardim Europa…" required />
+                <datalist id="bairros-sugestoes">
+                    <option value="Centro"></option>
+                    <option value="Vila Alta"></option>
+                    <option value="Jardim Europa"></option>
+                    <option value="Jardim Shangri-lá"></option>
+                    <option value="Vila dos Batatais"></option>
+                    <option value="Jardim Santa Lúcia"></option>
+                    <option value="Jardim Tarumã"></option>
+                </datalist>
 
-                <button type="submit" class="btn-primary">Confirmar Registro</button>
+                <span class="field-label">O que você vai descartar?</span>
+                <div id="chips-materiais" class="chips" role="group" aria-label="Materiais"></div>
+
+                <label for="qtd" class="field-label">Quantidade aproximada de peças</label>
+                <div class="stepper">
+                    <button type="button" class="btn btn-ghost btn-icon" data-passo="-1" aria-label="Diminuir">
+                        <svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg>
+                    </button>
+                    <input type="number" id="qtd" class="input" min="1" max="100" value="1" inputmode="numeric" required />
+                    <button type="button" class="btn btn-ghost btn-icon" data-passo="1" aria-label="Aumentar">
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    </button>
+                </div>
+
+                <p id="form-erro" class="form-erro hidden" role="alert"></p>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>Confirmar registro</span>
+                </button>
             </form>
 
-            <div class="stats-card">
-                <h4>Impacto Registrado no App</h4>
-                <p><strong id="total-registros">0</strong> descartes registrados pela comunidade</p>
-                <p><strong id="total-pecas">0</strong> peças encaminhadas para descarte correto</p>
+            <div class="stats-card glass" data-reveal>
+                <div>
+                    <strong id="total-registros">0</strong>
+                    <small>descartes registrados pela comunidade</small>
+                </div>
+                <div>
+                    <strong id="total-pecas">0</strong>
+                    <small>peças encaminhadas para descarte correto</small>
+                </div>
+                <p id="fila-info" class="fila-info hidden"></p>
             </div>
         </section>
 
-        <!-- ABA 5: SOBRE, SEGURANÇA E DIREITOS AUTORAIS -->
-        <section id="tab-sobre" class="tab-view">
-            <h2>Sobre o EcoTech</h2>
-            <p class="subtitle">Transparência, normas de segurança e informações institucionais do projeto:</p>
-
-            <div class="card-box">
-                <span class="tag">PROPÓSITO DO PROJETO</span>
-                <h3>Por que o EcoTech foi criado?</h3>
-                <p class="legal-text">
-                    O <strong>Projeto EcoTech</strong> é uma iniciativa de extensão universitária do curso de Análise e
-                    Desenvolvimento de Sistemas, desenvolvida com foco na comunidade de <strong>Tangará da Serra -
-                        MT</strong>.
-                </p>
-                <p class="legal-text">
-                    Seu objetivo é unir tecnologia acessível e educação ambiental para orientar a população sobre os
-                    riscos do descarte irregular de resíduos eletroeletrônicos e facilitar o acesso aos pontos de coleta
-                    da cidade.
-                </p>
+        <!-- ===== ABA 5: SOBRE ===== -->
+        <section id="tab-sobre" class="tab-view" aria-labelledby="t-sobre">
+            <div class="page-head" data-reveal>
+                <h2 id="t-sobre">Sobre o EcoTech</h2>
+                <p class="subtitle">Transparência, normas de segurança e informações do projeto.</p>
             </div>
 
-            <div class="card-box security-card">
-                <span class="tag">NORMAS DE SEGURANÇA</span>
-                <h3>Proteção de Dados e Manuseio</h3>
+            <div class="card-box glass" data-reveal>
+                <h3>Por que o EcoTech foi criado?</h3>
+                <p class="legal-text">O <strong>Projeto EcoTech</strong> é uma iniciativa de extensão universitária do curso de
+                    Análise e Desenvolvimento de Sistemas, com foco na comunidade de <strong>Tangará da Serra - MT</strong>.</p>
+                <p class="legal-text">Seu objetivo é unir tecnologia acessível e educação ambiental para orientar a população
+                    sobre os riscos do descarte irregular de resíduos eletroeletrônicos e facilitar o acesso aos pontos de
+                    coleta da cidade.</p>
+            </div>
+
+            <div class="card-box glass security-card" data-reveal>
+                <span class="tag warning"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>Normas de segurança</span>
+                <h3>Proteção de dados e manuseio</h3>
                 <ul class="legal-list">
-                    <li><strong>Sanitização de Dados (LGPD):</strong> Antes de descartar celulares, notebooks ou HDs,
-                        faça backup, remova chips (SIM) e cartões SD, desvincule suas contas (Google/iCloud) e restaure
-                        o aparelho para os padrões de fábrica.</li>
-                    <li><strong>Segurança Física de Baterias:</strong> Nunca perfure, amasse, desmonte ou incinere
-                        baterias estufadas ou danificadas, pois há risco de vazamento tóxico e incêndio.</li>
-                    <li><strong>Privacidade no Aplicativo:</strong> Este Web App não coleta dados pessoais sensíveis,
-                        não exige cadastro e não utiliza cookies de rastreamento comercial.</li>
+                    <li><strong>Sanitização de dados (LGPD):</strong> antes de descartar celulares, notebooks ou HDs, faça
+                        backup, remova chips (SIM) e cartões SD, desvincule suas contas (Google/iCloud) e restaure o aparelho
+                        para os padrões de fábrica.</li>
+                    <li><strong>Segurança física de baterias:</strong> nunca perfure, amasse, desmonte ou incinere baterias
+                        estufadas ou danificadas: há risco de vazamento tóxico e incêndio.</li>
+                    <li><strong>Privacidade no aplicativo:</strong> este app não coleta dados pessoais sensíveis, não exige
+                        cadastro e não usa cookies de rastreamento.</li>
                 </ul>
             </div>
 
-            <div class="card-box">
-                <span class="tag">DIREITOS AUTORAIS E AVISO LEGAL</span>
-                <h3>Propriedade Intelectual</h3>
-                <p class="legal-text">
-                    <strong>© 2026 Projeto EcoTech TGA.</strong> Aplicação desenvolvida exclusivamente para fins
-                    educacionais, comunitários e sem fins lucrativos.
-                </p>
-                <p class="legal-text">
-                    As marcas, logotipos e endereços de entidades públicas e cooperativas citadas (como COOPERTAN, SAMAE
-                    e instituições de ensino) pertencem aos seus respectivos órgãos e são divulgados apenas como
-                    utilidade pública.
-                </p>
+            <div class="card-box glass" data-reveal>
+                <h3>Propriedade intelectual</h3>
+                <p class="legal-text"><strong>© 2026 Projeto EcoTech TGA.</strong> Aplicação desenvolvida para fins
+                    educacionais, comunitários e sem fins lucrativos.</p>
+                <p class="legal-text">As marcas, logotipos e endereços de entidades públicas e cooperativas citadas (como
+                    COOPERTAN, SAMAE e instituições de ensino) pertencem aos seus respectivos órgãos e são divulgados apenas
+                    como utilidade pública. Mapa: © colaboradores do OpenStreetMap.</p>
             </div>
         </section>
     </main>
 
-    <!-- NAVEGAÇÃO INFERIOR ESTILO APP -->
-    <nav class="bottom-nav">
-        <button class="nav-btn active" data-target="tab-guia">
-            <span>📘</span>
-            <small>Guia</small>
+    <!-- ===== NAVEGAÇÃO INFERIOR ===== -->
+    <nav class="bottom-nav glass" aria-label="Seções do app">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <button class="nav-btn active" data-target="tab-guia" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg><small>Guia</small>
         </button>
         <button class="nav-btn" data-target="tab-pontos">
-            <span>📍</span>
-            <small>Pontos</small>
+            <svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg><small>Pontos</small>
         </button>
         <button class="nav-btn" data-target="tab-quiz">
-            <span>🧠</span>
-            <small>Quiz</small>
+            <svg class="icon" aria-hidden="true"><use href="#i-brain"></use></svg><small>Quiz</small>
         </button>
         <button class="nav-btn" data-target="tab-registro">
-            <span>♻️</span>
-            <small>Descartar</small>
+            <svg class="icon" aria-hidden="true"><use href="#i-recycle"></use></svg><small>Descartar</small>
         </button>
         <button class="nav-btn" data-target="tab-sobre">
-            <span>ℹ️</span>
-            <small>Sobre</small>
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><small>Sobre</small>
         </button>
     </nav>
 
+    <script src="config.js"></script>
+    <script src="motion-kit.js"></script>
+    <script src="arte.js"></script>
     <script src="app.js"></script>
 </body>
 

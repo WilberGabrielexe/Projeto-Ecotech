@@ -1,0 +1,468 @@
+/* =========================================================
+   EcoTech TGA — base visual compartilhada (app + painel)
+   Tokens, temas, vidro, botões, ícones, toast e efeitos de entrada
+   Temas: verde (padrão) e claro
+   ========================================================= */
+:root {
+    color-scheme: dark;
+    /* canais RGB usados em rgba(var(--x), alfa) */
+    --ink-rgb: 255, 255, 255;
+    --solid-rgb: 13, 27, 21;
+    --p-rgb: 16, 185, 129;
+    --p2-rgb: 52, 211, 153;
+    --p3-rgb: 5, 150, 105;
+    --l-rgb: 163, 230, 53;
+
+    --bg: #050d0a;
+    --bg-2: #08140f;
+    --surface: rgba(var(--ink-rgb), 0.045);
+    --surface-strong: rgba(var(--ink-rgb), 0.07);
+    --surface-solid: #0d1b15;
+    --border: rgba(var(--ink-rgb), 0.09);
+    --border-strong: rgba(var(--ink-rgb), 0.16);
+    --input-bg: rgba(0, 0, 0, 0.25);
+    --glass-1: rgba(var(--ink-rgb), 0.075);
+    --glass-2: rgba(var(--ink-rgb), 0.025);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    --primary: #10b981;
+    --primary-2: #34d399;
+    --primary-3: #22c55e;
+    --lime: #a3e635;
+    --lime-2: #84cc16;
+    --primary-soft: rgba(var(--p-rgb), 0.14);
+    --on-primary: #022c22;
+    --on-lime: #0b2410;
+
+    --aurora-1: #059669;
+    --aurora-2: #4d7c0f;
+    --aurora-3: #0f766e;
+    --sidebar-1: #06120d;
+    --sidebar-2: #040b08;
+    --promo-1: #0c3b23;
+    --promo-2: #0a2a19;
+    --promo-3: #071c11;
+    --map-filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.55);
+    --logo-filter: none;
+
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --danger-text: #fecaca;
+    --warning: #fbbf24;
+    --warning-soft: rgba(251, 191, 36, 0.14);
+    --warning-text: #fde68a;
+    --text: #ecfdf5;
+    --text-2: #c7d6cf;
+    --muted: #8aa197;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --blur: 18px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Bricolage Grotesque", "Atkinson Hyperlegible Next", -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Tema claro ---------- */
+[data-theme="claro"] {
+    color-scheme: light;
+    --ink-rgb: 15, 23, 20;
+    --solid-rgb: 255, 255, 255;
+    --p-rgb: 5, 150, 105;
+    --p2-rgb: 4, 120, 87;
+    --p3-rgb: 16, 185, 129;
+    --l-rgb: 101, 163, 13;
+    --bg: #f3f6f4;
+    --bg-2: #ffffff;
+    --surface-solid: #ffffff;
+    --input-bg: #ffffff;
+    --glass-1: rgba(255, 255, 255, 0.92);
+    --glass-2: rgba(255, 255, 255, 0.72);
+    --glass-shadow: 0 10px 30px rgba(15, 23, 20, 0.07);
+    --primary: #059669;
+    --primary-2: #047857;
+    --primary-3: #10b981;
+    --lime: #4d7c0f;
+    --lime-2: #84cc16;
+    --primary-soft: rgba(5, 150, 105, 0.1);
+    --on-primary: #ffffff;
+    --aurora-1: #a7f3d0;
+    --aurora-2: #d9f99d;
+    --aurora-3: #99f6e4;
+    --sidebar-1: #ffffff;
+    --sidebar-2: #f7faf8;
+    --map-filter: saturate(0.85);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.08);
+    --danger-text: #991b1b;
+    --warning: #b45309;
+    --warning-soft: rgba(245, 158, 11, 0.12);
+    --warning-text: #92400e;
+    --text: #0f1a15;
+    --text-2: #334740;
+    --muted: #5f7068;
+    --shadow: 0 18px 50px rgba(15, 23, 20, 0.14);
+}
+
+/* Troca de tema suave */
+.trocando-tema,
+.trocando-tema *,
+.trocando-tema *::before,
+.trocando-tema *::after {
+    transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease !important;
+}
+
+img[src*="logo-ecotech"] {
+    filter: var(--logo-filter);
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary-2);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ---------- Fundo "aurora" que dá vida ao vidro ---------- */
+.aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(var(--p-rgb), 0.16), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(var(--l-rgb), 0.08), transparent 60%),
+        var(--bg);
+}
+
+.aurora span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.5;
+    animation: flutuar 18s ease-in-out infinite alternate;
+}
+
+.aurora span:nth-child(1) {
+    width: 420px;
+    height: 420px;
+    left: -120px;
+    top: 30%;
+    background: var(--aurora-1);
+}
+
+.aurora span:nth-child(2) {
+    width: 360px;
+    height: 360px;
+    right: -100px;
+    top: -60px;
+    background: var(--aurora-2);
+    animation-duration: 22s;
+}
+
+.aurora span:nth-child(3) {
+    width: 300px;
+    height: 300px;
+    left: 40%;
+    bottom: -140px;
+    background: var(--aurora-3);
+    animation-duration: 26s;
+}
+
+@keyframes flutuar {
+    to {
+        transform: translate3d(60px, -40px, 0) scale(1.15);
+    }
+}
+
+/* ---------- Vidro ---------- */
+.glass {
+    background: linear-gradient(160deg, var(--glass-1), var(--glass-2));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(var(--blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), 0.06), var(--glass-shadow);
+}
+
+/* ---------- Ícones (sprite icons.svg) ---------- */
+.icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -0.2em;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s var(--ease-out), background 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-3));
+    color: var(--on-primary);
+    box-shadow: 0 8px 24px rgba(var(--p-rgb), 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+    box-shadow: 0 10px 30px rgba(var(--p-rgb), 0.42);
+}
+
+.btn-ghost {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background: var(--surface-strong);
+    border-color: var(--border-strong);
+}
+
+.btn-danger {
+    background: var(--danger-soft);
+    border-color: rgba(248, 113, 113, 0.3);
+    color: var(--danger-text);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-icon {
+    padding: 10px;
+    aspect-ratio: 1;
+}
+
+/* ---------- Etiquetas ---------- */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-2);
+}
+
+.tag.danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.tag.warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+/* ---------- Toast ---------- */
+.toast-area {
+    position: fixed;
+    left: 50%;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(92vw, 420px);
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: rgba(var(--solid-rgb), 0.88);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+    font-size: 0.9rem;
+    pointer-events: auto;
+    animation: toastIn 0.45s var(--ease-out) both;
+}
+
+.toast .icon {
+    margin-top: 1px;
+    color: var(--primary-2);
+}
+
+.toast.erro .icon {
+    color: var(--danger);
+}
+
+.toast.aviso .icon {
+    color: var(--warning);
+}
+
+.toast.saindo {
+    animation: toastOut 0.3s ease-in forwards;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+        filter: blur(6px);
+    }
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+}
+
+/* ---------- Efeito de entrada "cards de vidro" ----------
+   html.js            -> JS ativo: elementos começam invisíveis
+   html.motion-on     -> a biblioteca Motion anima (motion-kit.js)
+   html.motion-off    -> sem Motion: animação CSS equivalente      */
+.js [data-reveal] {
+    opacity: 0;
+}
+
+.motion-off [data-reveal].revelado {
+    animation: vidroEntra 0.75s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes vidroEntra {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.96);
+        filter: blur(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+/* ---------- Esqueleto de carregamento ---------- */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(var(--ink-rgb), 0.06);
+    border-radius: 8px;
+    color: transparent !important;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(var(--ink-rgb), 0.08), transparent);
+    animation: brilho 1.4s infinite;
+}
+
+@keyframes brilho {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .js [data-reveal] {
+        opacity: 1;
+    }
+}
