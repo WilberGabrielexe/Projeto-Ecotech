@@ -25,13 +25,58 @@ Aplicação Web Progressiva (**PWA**) desenvolvida como projeto de extensão uni
 
 ## 🛠️ Stack Tecnológica
 
-- **Frontend:** HTML5, CSS3 (Dark Mode responsivo) e JavaScript Vanilla (ES6+)
-- **PWA & Offline:** Web App Manifest (`manifest.json`) e Service Worker (`sw.js`)
-- **Backend & Persistência:** Google Sheets + Google Apps Script (`doPost` / `doGet`)
+- **Frontend:** HTML5, CSS3 (vidro/glassmorphism, temas verde e claro) e JavaScript puro (ES6+)
+- **Animações:** [Motion](https://motion.dev) (mesmo time do Framer Motion, versão sem React), via CDN, com versão em CSS quando estiver offline
+- **Mapa:** [Leaflet](https://leafletjs.com) + OpenStreetMap
+- **Ícones:** [Lucide](https://lucide.dev), embutidos nas páginas (funcionam offline e abrindo o arquivo direto)
+- **PWA & Offline:** Web App Manifest (`manifest.json`) e Service Worker (`sw.js`, rede primeiro + cache offline)
+- **Backend & Persistência:** Google Sheets + Google Apps Script (`apps-script/Code.gs`)
 - **Hospedagem:** GitHub Pages
+
+### Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `config.js` | URL da API, materiais e pontos de coleta (com coordenadas) |
+| `base.css` / `motion-kit.js` | Visual e animações compartilhados entre app e painel |
+| `index.html` / `style.css` / `app.js` | App público |
+| `painel.html` / `painel.css` / `painel.js` | Painel administrativo |
+| `apps-script/Code.gs` | Código do Google Apps Script |
+
+---
+
+## 🔐 Backend / Apps Script (publicar a versão segura)
+
+A versão antiga do script entregava a lista completa de registros para qualquer pessoa que abrisse a URL, e a senha do painel ficava no próprio código do site. A versão nova confere a chave no servidor.
+
+1. Abra a planilha → **Extensões → Apps Script**.
+2. Substitua o código pelo conteúdo de `apps-script/Code.gs` (se o script não estiver vinculado à planilha, preencha `SPREADSHEET_ID`).
+3. **Configurações do projeto (⚙️) → Propriedades do script → Adicionar**: nome `PAINEL_CHAVE`, valor = a chave que a equipe vai usar no painel. Nunca coloque a chave no código.
+4. **Implantar → Gerenciar implantações → editar (✏️) → Versão: Nova versão → Implantar.** Editar a implantação existente mantém a mesma URL `/exec`; se criar uma nova, atualize `API_URL` em `config.js`.
+5. Teste: abrir a URL `/exec` no navegador deve mostrar só `{"registros":…,"pecas":…}`, sem a lista.
+
+Enquanto o script antigo estiver publicado, o painel mostra um aviso amarelo.
 
 ---
 
 ## 👨‍💻 Autor
 
 Desenvolvido por **Wilber Gabriel** — Acadêmico de Análise e Desenvolvimento de Sistemas (Tangará da Serra - MT, 2026).
+
+---
+
+## 🕵️ Auditoria de acessos ao painel
+
+Cada tentativa de login (permitida, negada ou bloqueada) vira uma linha na aba **Auditoria** da planilha (criada sozinha pelo script):
+
+| Data | Pessoa | Resultado | IP | Dispositivo | Região aproximada | Navegador |
+|---|---|---|---|---|---|---|
+
+- **Pessoa:** nome digitado no login.
+- **IP e região:** o Apps Script não enxerga o IP de quem acessa, então o navegador consulta o serviço público [ipwho.is](https://ipwho.is) (reserva: ipify) e envia junto. A região é aproximada (cidade/estado do provedor) e o dado é informado pelo navegador: serve para auditoria, não como prova.
+- **Dispositivo:** PC, celular ou tablet, com sistema e navegador.
+- O painel mostra as últimas 50 tentativas na seção **Auditoria**. A tela de login avisa que o acesso é registrado (LGPD: transparência).
+
+## 🎨 Temas
+
+Botão de tema no topo do app e do painel: **Verde** (padrão) e **Claro**. A escolha fica salva no aparelho (`tema.js`).
